@@ -1,0 +1,2754 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TripPlan AI 旅游规划产品的静态 HTML 交互原型。全部内容均为合成演示数据。">
+  <link rel="icon" href="data:,">
+  <title>TripPlan · AI 旅游规划交互原型</title>
+  <style>
+    :root {
+      --brand: #d91635;
+      --brand-strong: #c40c29;
+      --brand-soft: #fff0f2;
+      --ink: #202124;
+      --muted: #6f7075;
+      --subtle: #92949a;
+      --line: #e8e8eb;
+      --line-strong: #d9d9de;
+      --canvas: #f7f7f8;
+      --surface: #ffffff;
+      --surface-warm: #fffdfa;
+      --success: #0f7650;
+      --success-soft: #eaf8f2;
+      --warning: #925300;
+      --warning-soft: #fff5df;
+      --blue: #2f6fed;
+      --blue-soft: #eef4ff;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow: 0 12px 34px rgba(31, 31, 35, 0.07);
+      --shadow-soft: 0 6px 20px rgba(31, 31, 35, 0.05);
+      --header-height: 66px;
+      --prototype-height: 34px;
+      --content-max: 1480px;
+      --ease: 180ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a,
+    input,
+    textarea {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      min-height: 44px;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(47, 111, 237, 0.35);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: -80px;
+      z-index: 1000;
+      padding: 10px 14px;
+      color: #fff;
+      background: var(--ink);
+      border-radius: 8px;
+      transition: top var(--ease);
+    }
+
+    .skip-link:focus {
+      top: 8px;
+    }
+
+    .prototype-bar {
+      position: relative;
+      z-index: 60;
+      min-height: var(--prototype-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 6px 20px;
+      color: #7d4050;
+      background: #fff1f3;
+      border-bottom: 1px solid #ffd7dd;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .prototype-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 4px rgba(255, 36, 66, 0.1);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: var(--header-height);
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner {
+      width: min(100%, var(--content-max));
+      min-height: var(--header-height);
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      min-height: 44px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 31px;
+      height: 31px;
+      border-radius: 10px;
+      background: var(--brand);
+      box-shadow: 0 7px 18px rgba(255, 36, 66, 0.24);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 8px;
+      transform: rotate(-33deg);
+    }
+
+    .brand-mark::before {
+      width: 17px;
+      height: 3px;
+      left: 7px;
+      top: 9px;
+    }
+
+    .brand-mark::after {
+      width: 12px;
+      height: 3px;
+      left: 9px;
+      top: 17px;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 760;
+      letter-spacing: -0.03em;
+    }
+
+    .topnav {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      padding: 0 14px;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--ease), background var(--ease);
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+      background: #f4f4f5;
+    }
+
+    .nav-tab[aria-current="page"] {
+      color: var(--brand);
+      background: var(--brand-soft);
+      font-weight: 700;
+    }
+
+    .topbar-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px var(--success-soft);
+    }
+
+    main {
+      width: 100%;
+      min-height: calc(100vh - var(--header-height) - var(--prototype-height));
+    }
+
+    .view[hidden] {
+      display: none !important;
+    }
+
+    .view {
+      animation: reveal 260ms ease both;
+    }
+
+    .page-shell {
+      width: min(100%, var(--content-max));
+      margin: 0 auto;
+      padding: 34px 28px 64px;
+    }
+
+    .eyebrow {
+      margin-bottom: 10px;
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .microcopy {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pill,
+    .status-chip,
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill {
+      color: #55565a;
+      background: #f2f2f4;
+    }
+
+    .status-chip.success {
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .status-chip.warning {
+      color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .source-chip {
+      color: #4f5f84;
+      background: var(--blue-soft);
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform var(--ease), box-shadow var(--ease), background var(--ease), border-color var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--brand);
+      box-shadow: 0 8px 20px rgba(255, 36, 66, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-strong);
+    }
+
+    .btn-secondary {
+      color: var(--ink);
+      background: #fff;
+      border-color: var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      background: #f8f8f9;
+      border-color: #c8c8ce;
+    }
+
+    .btn-ghost {
+      color: var(--muted);
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .btn-small {
+      min-height: 44px;
+      padding: 0 13px;
+      font-size: 13px;
+    }
+
+    .text-button {
+      min-height: 44px;
+      padding: 0;
+      color: var(--brand);
+      background: transparent;
+      border: 0;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* 需求入口 */
+    .intake-grid {
+      min-height: calc(100vh - 164px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(360px, 0.75fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .intake-copy h1 {
+      max-width: 720px;
+      margin-bottom: 18px;
+      font-size: clamp(38px, 4.2vw, 64px);
+      font-weight: 780;
+    }
+
+    .intake-copy h1 em {
+      color: var(--brand);
+      font-style: normal;
+    }
+
+    .intake-lede {
+      max-width: 660px;
+      margin-bottom: 26px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .intake-form {
+      padding: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      color: var(--ink);
+      background: #fbfbfc;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+    }
+
+    textarea {
+      min-height: 112px;
+      padding: 14px 15px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    textarea:hover,
+    input[type="text"]:hover {
+      border-color: #bdbdc4;
+    }
+
+    .quick-fields {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quick-field {
+      min-width: 0;
+      padding: 11px 12px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .quick-field span {
+      display: block;
+    }
+
+    .quick-field-label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .quick-field-value {
+      margin-top: 2px;
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 750;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preference-row {
+      margin: 15px 0 18px;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .preference-chip {
+      min-height: 44px;
+      padding: 0 12px;
+      color: #57585d;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preference-chip[aria-pressed="true"] {
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-color: #ffc6cf;
+      font-weight: 750;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .trust-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .trust-icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      color: var(--success);
+      background: var(--success-soft);
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .inspiration {
+      position: relative;
+      min-height: 610px;
+      padding: 22px;
+      overflow: hidden;
+      background: #f1ece5;
+      border-radius: 28px;
+    }
+
+    .inspiration::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.8), transparent 30%), linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+
+    .inspiration-head {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .inspiration-head h2 {
+      margin-bottom: 3px;
+      font-size: 22px;
+    }
+
+    .inspiration-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-rows: 238px 142px 142px;
+      gap: 12px;
+    }
+
+    .inspiration-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(51, 43, 34, 0.12);
+    }
+
+    .inspiration-card.large {
+      grid-row: span 2;
+    }
+
+    .inspiration-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .art {
+      position: absolute;
+      inset: 0;
+    }
+
+    .art-panda {
+      background: linear-gradient(145deg, #b9d2aa 0%, #e5dac6 48%, #917a59 100%);
+    }
+
+    .art-panda::before,
+    .art-panda::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .art-panda::before {
+      width: 112px;
+      height: 112px;
+      right: 25px;
+      top: 38px;
+      background: radial-gradient(circle at 31% 34%, #242426 0 11%, transparent 12%), radial-gradient(circle at 68% 34%, #242426 0 11%, transparent 12%), radial-gradient(circle at 50% 62%, #242426 0 9%, transparent 10%), #f5f1e8;
+      border: 12px solid rgba(39, 39, 38, 0.85);
+      box-shadow: inset 0 -12px 0 rgba(0, 0, 0, 0.05);
+    }
+
+    .art-panda::after {
+      width: 210px;
+      height: 130px;
+      right: -30px;
+      bottom: -52px;
+      background: #3f6844;
+      transform: rotate(-12deg);
+    }
+
+    .art-tea {
+      background: linear-gradient(155deg, #efd5b4, #b97148 58%, #513e2e);
+    }
+
+    .art-tea::before {
+      content: "茶";
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      color: #6d3428;
+      background: rgba(255, 246, 227, 0.8);
+      border: 7px solid rgba(255, 255, 255, 0.36);
+      border-radius: 50%;
+      font: 800 26px/1 serif;
+    }
+
+    .art-night {
+      background: linear-gradient(135deg, #192a38, #4c263f 54%, #d56e49);
+    }
+
+    .art-night::before {
+      content: "";
+      position: absolute;
+      inset: 16px 12px auto;
+      height: 65px;
+      background: repeating-linear-gradient(90deg, #f4be67 0 4px, transparent 4px 23px);
+      filter: drop-shadow(0 0 8px #f4a754);
+      transform: skewY(-5deg);
+    }
+
+    .art-mountain {
+      background: linear-gradient(#a8cfdb 0 46%, #dcd5bf 47% 100%);
+    }
+
+    .art-mountain::before {
+      content: "";
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -34px;
+      height: 154px;
+      background: linear-gradient(145deg, transparent 26%, #7e8c78 27% 49%, transparent 50%), linear-gradient(215deg, transparent 27%, #a0a791 28% 52%, transparent 53%);
+    }
+
+    .art-label {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 11px;
+      z-index: 3;
+      padding: 9px 10px;
+      color: #fff;
+      background: rgba(28, 28, 30, 0.55);
+      border-radius: 10px;
+      backdrop-filter: blur(8px);
+    }
+
+    .art-label strong,
+    .art-label span {
+      display: block;
+    }
+
+    .art-label strong {
+      font-size: 13px;
+    }
+
+    .art-label span {
+      margin-top: 1px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 11px;
+    }
+
+    /* 规划与 HITL */
+    .section-heading {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .section-heading h1 {
+      margin-bottom: 7px;
+      font-size: clamp(28px, 3vw, 42px);
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .planning-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.75fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .progress-panel {
+      padding: 26px;
+    }
+
+    .run-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .run-summary h2 {
+      margin-bottom: 5px;
+      font-size: 22px;
+    }
+
+    .run-meter {
+      width: min(230px, 40%);
+    }
+
+    .run-meter-meta {
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .meter-track {
+      height: 8px;
+      overflow: hidden;
+      background: #ededf0;
+      border-radius: 99px;
+    }
+
+    .meter-fill {
+      width: 68%;
+      height: 100%;
+      background: var(--brand);
+      border-radius: inherit;
+    }
+
+    .stepper {
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: 14px;
+      padding-bottom: 22px;
+    }
+
+    .step:last-child {
+      padding-bottom: 0;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 34px;
+      bottom: 0;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .step:last-child::before {
+      display: none;
+    }
+
+    .step-index {
+      position: relative;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      background: #f2f2f4;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .step.done .step-index {
+      color: #fff;
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .step.active .step-index {
+      color: #fff;
+      background: var(--brand);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 6px var(--brand-soft);
+    }
+
+    .step.active::before {
+      background: linear-gradient(var(--brand) 0 32%, var(--line) 32%);
+    }
+
+    .step-title {
+      margin-bottom: 2px;
+      font-weight: 780;
+    }
+
+    .step-detail {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .step-time {
+      color: var(--subtle);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .activity-row {
+      margin-top: 24px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #fafafa;
+      border-radius: 13px;
+    }
+
+    .activity-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .activity-icon {
+      width: 34px;
+      height: 34px;
+      margin-left: -7px;
+      display: grid;
+      place-items: center;
+      color: #57585d;
+      background: #fff;
+      border: 2px solid #fafafa;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .activity-icon:first-child {
+      margin-left: 0;
+    }
+
+    .decision-panel {
+      position: sticky;
+      top: calc(var(--header-height) + 20px);
+      padding: 24px;
+      border-color: #ffd0d7;
+      box-shadow: 0 16px 40px rgba(255, 36, 66, 0.08);
+    }
+
+    .decision-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 16px;
+      display: grid;
+      place-items: center;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 850;
+    }
+
+    .decision-panel h2 {
+      margin-bottom: 8px;
+      font-size: 23px;
+    }
+
+    .decision-options {
+      margin: 18px 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .decision-option {
+      position: relative;
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 11px;
+      padding: 13px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .decision-option:has(input:checked) {
+      background: var(--brand-soft);
+      border-color: #ffabb8;
+    }
+
+    .decision-option input {
+      width: 18px;
+      height: 18px;
+      margin: 3px 0 0;
+      accent-color: var(--brand);
+    }
+
+    .decision-option strong,
+    .decision-option small {
+      display: block;
+    }
+
+    .decision-option strong {
+      font-size: 14px;
+    }
+
+    .decision-option small {
+      margin-top: 2px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .impact-note {
+      margin-bottom: 18px;
+      padding: 12px 13px;
+      color: #76531c;
+      background: var(--warning-soft);
+      border-radius: 11px;
+      font-size: 12px;
+    }
+
+    /* 行程工作台 */
+    .workspace-shell {
+      width: min(100%, 1600px);
+      margin: 0 auto;
+      padding: 24px 24px 70px;
+    }
+
+    .workspace-head {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .workspace-title-wrap {
+      min-width: 0;
+    }
+
+    .workspace-title-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .workspace-title-line h1 {
+      margin-bottom: 0;
+      font-size: clamp(27px, 2.6vw, 38px);
+    }
+
+    .workspace-meta {
+      margin-top: 7px;
+      display: flex;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 154px minmax(420px, 1fr) minmax(360px, 0.82fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .day-rail {
+      position: sticky;
+      top: calc(var(--header-height) + 18px);
+      padding: 10px;
+    }
+
+    .day-tab {
+      width: 100%;
+      min-height: 64px;
+      margin-bottom: 5px;
+      padding: 9px 10px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .day-tab:last-child {
+      margin-bottom: 0;
+    }
+
+    .day-tab span,
+    .day-tab strong {
+      display: block;
+    }
+
+    .day-tab span {
+      font-size: 11px;
+    }
+
+    .day-tab strong {
+      margin-top: 2px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .day-tab[aria-selected="true"] {
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-color: #ffd0d7;
+    }
+
+    .day-tab[aria-selected="true"] strong {
+      color: var(--brand);
+    }
+
+    .timeline-panel {
+      min-width: 0;
+      padding: 22px;
+    }
+
+    .timeline-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-header h2 {
+      margin-bottom: 4px;
+      font-size: 22px;
+    }
+
+    .timeline-list {
+      margin-top: 4px;
+    }
+
+    .timeline-event {
+      position: relative;
+      display: grid;
+      grid-template-columns: 62px 18px minmax(0, 1fr);
+      gap: 13px;
+      padding: 18px 0;
+    }
+
+    .timeline-event:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 83px;
+      top: 42px;
+      bottom: -4px;
+      width: 2px;
+      background: #ebebee;
+    }
+
+    .event-time {
+      padding-top: 4px;
+      color: #4e4f54;
+      font-size: 13px;
+      font-weight: 780;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .event-node {
+      position: relative;
+      z-index: 2;
+      width: 12px;
+      height: 12px;
+      margin-top: 8px;
+      background: #fff;
+      border: 3px solid var(--brand);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--brand-soft);
+    }
+
+    .event-card {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .place-art {
+      position: relative;
+      min-height: 94px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--art-a), var(--art-b));
+    }
+
+    .place-art::before,
+    .place-art::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .place-art::before {
+      width: 76px;
+      height: 76px;
+      right: -17px;
+      top: -16px;
+    }
+
+    .place-art::after {
+      width: 44px;
+      height: 44px;
+      left: 12px;
+      bottom: 10px;
+      background: rgba(22, 25, 28, 0.18);
+    }
+
+    .place-art-label {
+      position: absolute;
+      inset: auto 8px 7px;
+      z-index: 2;
+      overflow: hidden;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 750;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+      white-space: nowrap;
+    }
+
+    .event-content {
+      min-width: 0;
+    }
+
+    .event-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .event-title-row h3 {
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    .event-description {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .route-note {
+      margin: 0 0 0 93px;
+      padding: 8px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      background: #f6f6f7;
+      border-radius: 9px;
+      font-size: 12px;
+    }
+
+    .side-stack {
+      position: sticky;
+      top: calc(var(--header-height) + 18px);
+      min-width: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .map-card {
+      overflow: hidden;
+    }
+
+    .map-toolbar {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .map-toolbar h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .map-surface {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      background-color: #f1eee8;
+      background-image: linear-gradient(rgba(103, 112, 98, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(103, 112, 98, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .map-surface svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-label {
+      position: absolute;
+      z-index: 3;
+      padding: 4px 7px;
+      color: #4e4f54;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(210, 210, 214, 0.9);
+      border-radius: 7px;
+      box-shadow: 0 4px 11px rgba(45, 45, 48, 0.08);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .map-label.one { left: 12%; top: 17%; }
+    .map-label.two { right: 11%; top: 39%; }
+    .map-label.three { left: 31%; bottom: 15%; }
+
+    .map-legend {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 4;
+      padding: 7px 9px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 8px;
+      font-size: 11px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .summary-card {
+      padding: 17px;
+    }
+
+    .summary-card h2 {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .budget-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      padding: 7px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .budget-row strong {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .budget-row.total {
+      margin-top: 5px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .budget-row.total strong {
+      color: var(--brand);
+      font-size: 17px;
+    }
+
+    .evidence-panel {
+      padding: 17px;
+      border-color: #d8e4ff;
+    }
+
+    .evidence-panel[hidden] {
+      display: none;
+    }
+
+    .evidence-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .evidence-head h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .icon-button {
+      width: 44px;
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .evidence-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .evidence-list li {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .evidence-list strong,
+    .evidence-list span {
+      display: block;
+    }
+
+    .evidence-list span {
+      margin-top: 2px;
+      color: var(--muted);
+    }
+
+    .version-update {
+      margin: -3px 0 16px;
+      padding: 12px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid #cdeedf;
+      border-radius: 12px;
+    }
+
+    .version-update.visible {
+      display: flex;
+    }
+
+    .mobile-action {
+      display: none;
+    }
+
+    /* 重规划 */
+    .replan-context {
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: var(--warning-soft);
+      border: 1px solid #f2dfb3;
+      border-radius: 14px;
+    }
+
+    .replan-context strong,
+    .replan-context span {
+      display: block;
+    }
+
+    .replan-context span {
+      color: #755b2d;
+      font-size: 13px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .version-card {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .version-card.recommended {
+      border-color: #ffbcc6;
+      box-shadow: 0 14px 36px rgba(255, 36, 66, 0.1);
+    }
+
+    .version-head {
+      padding: 19px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .version-head h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .version-body {
+      padding: 20px;
+    }
+
+    .version-place {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .version-place h3 {
+      margin-bottom: 5px;
+      font-size: 18px;
+    }
+
+    .version-place p {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mini-route {
+      margin: 18px 0;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      background: #f8f8f9;
+      border-radius: 12px;
+    }
+
+    .mini-stop {
+      min-width: 0;
+      color: #4d4e53;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .mini-line {
+      height: 2px;
+      flex: 1;
+      min-width: 22px;
+      background: var(--line-strong);
+    }
+
+    .recommended .mini-line {
+      background: #ffabb8;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric strong {
+      color: var(--ink);
+    }
+
+    .metric .better {
+      color: var(--success);
+    }
+
+    .diff-panel {
+      margin-top: 18px;
+      padding: 20px;
+    }
+
+    .diff-panel h2 {
+      margin-bottom: 14px;
+      font-size: 19px;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .diff-item {
+      padding: 13px;
+      background: #fafafa;
+      border-radius: 11px;
+    }
+
+    .diff-item strong,
+    .diff-item span {
+      display: block;
+    }
+
+    .diff-item strong {
+      font-size: 13px;
+    }
+
+    .diff-item span {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .replan-actions {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* 效果图画廊 */
+    .gallery-intro {
+      max-width: 840px;
+      margin-bottom: 24px;
+    }
+
+    .gallery-intro h1 {
+      margin-bottom: 10px;
+      font-size: clamp(30px, 4vw, 48px);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      background: #ececef;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery-caption {
+      padding: 15px 17px 17px;
+    }
+
+    .gallery-caption strong,
+    .gallery-caption span {
+      display: block;
+    }
+
+    .gallery-caption span {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .prototype-footer {
+      padding: 22px 28px 34px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: #fff;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 100;
+      min-width: min(360px, calc(100vw - 32px));
+      max-width: calc(100vw - 32px);
+      padding: 12px 16px;
+      color: #fff;
+      background: rgba(31, 31, 34, 0.94);
+      border-radius: 11px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      text-align: center;
+      transform: translate(-50%, 12px);
+      transition: opacity var(--ease), transform var(--ease);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 1120px) {
+      .topbar-inner {
+        gap: 14px;
+      }
+
+      .nav-tab {
+        padding: 0 9px;
+        font-size: 13px;
+      }
+
+      .topbar-meta {
+        display: none;
+      }
+
+      .intake-grid {
+        gap: 28px;
+      }
+
+      .quick-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .workspace-grid {
+        grid-template-columns: 136px minmax(390px, 1fr) minmax(310px, 0.7fr);
+        gap: 12px;
+      }
+
+      .map-surface {
+        min-height: 310px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .page-shell,
+      .workspace-shell {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .topbar-inner {
+        padding: 0 20px;
+      }
+
+      .topnav {
+        justify-content: flex-end;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .topnav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .intake-grid {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .inspiration {
+        min-height: 480px;
+      }
+
+      .inspiration-grid {
+        grid-template-rows: 190px 115px 115px;
+      }
+
+      .planning-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .decision-panel {
+        position: static;
+        order: -1;
+      }
+
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.78fr);
+      }
+
+      .day-rail {
+        position: static;
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .day-rail::-webkit-scrollbar {
+        display: none;
+      }
+
+      .day-tab {
+        width: auto;
+        min-width: 128px;
+        margin: 0;
+      }
+
+      .side-stack {
+        position: static;
+      }
+
+      .map-surface {
+        min-height: 330px;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .diff-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --header-height: 58px;
+      }
+
+      body {
+        font-size: 14px;
+      }
+
+      .prototype-bar {
+        padding: 6px 12px;
+        font-size: 11px;
+      }
+
+      .topbar-inner {
+        min-height: var(--header-height);
+        padding: 0 14px;
+      }
+
+      .brand-name {
+        display: none;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+      }
+
+      .topnav {
+        justify-content: flex-start;
+        gap: 2px;
+      }
+
+      .nav-tab {
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+
+      .nav-tab:nth-child(2),
+      .nav-tab:nth-child(4) {
+        display: none;
+      }
+
+      .page-shell,
+      .workspace-shell {
+        padding: 22px 14px 86px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .intake-copy h1 {
+        font-size: 36px;
+      }
+
+      .intake-lede {
+        font-size: 15px;
+      }
+
+      .intake-form,
+      .progress-panel,
+      .decision-panel,
+      .timeline-panel {
+        padding: 17px;
+      }
+
+      .quick-fields {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form-footer {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .form-footer .btn {
+        width: 100%;
+      }
+
+      .inspiration {
+        min-height: 420px;
+        padding: 15px;
+        border-radius: 20px;
+      }
+
+      .inspiration-grid {
+        grid-template-rows: 164px 106px 106px;
+        gap: 8px;
+      }
+
+      .inspiration-card {
+        border-radius: 12px;
+      }
+
+      .run-summary {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .run-meter {
+        width: 100%;
+      }
+
+      .step {
+        grid-template-columns: 34px minmax(0, 1fr);
+      }
+
+      .step-time {
+        display: none;
+      }
+
+      .step::before {
+        left: 16px;
+      }
+
+      .activity-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .decision-panel .button-row,
+      .decision-panel .btn {
+        width: 100%;
+      }
+
+      .workspace-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .workspace-head > .button-row {
+        display: none;
+      }
+
+      .workspace-meta {
+        gap: 7px 10px;
+      }
+
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .day-rail {
+        position: sticky;
+        top: var(--header-height);
+        z-index: 35;
+        margin: 0 -14px;
+        padding: 8px 14px;
+        background: rgba(247, 247, 248, 0.96);
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        backdrop-filter: blur(12px);
+      }
+
+      .day-tab {
+        min-width: 116px;
+        min-height: 57px;
+        background: #fff;
+        border-color: var(--line);
+      }
+
+      .timeline-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .timeline-event {
+        grid-template-columns: 51px 14px minmax(0, 1fr);
+        gap: 9px;
+      }
+
+      .timeline-event:not(:last-child)::after {
+        left: 60px;
+      }
+
+      .event-card {
+        grid-template-columns: 1fr;
+      }
+
+      .place-art {
+        min-height: 112px;
+      }
+
+      .event-title-row {
+        gap: 6px;
+      }
+
+      .event-title-row .text-button {
+        min-width: 58px;
+        font-size: 12px;
+      }
+
+      .route-note {
+        margin-left: 60px;
+      }
+
+      .map-surface {
+        min-height: 310px;
+      }
+
+      .mobile-action {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        padding: 9px 14px max(9px, env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 9px;
+        background: rgba(255, 255, 255, 0.96);
+        border-top: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+      }
+
+      .mobile-action .btn {
+        min-height: 48px;
+        padding: 0 10px;
+      }
+
+      .replan-context {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .version-place {
+        grid-template-columns: 90px minmax(0, 1fr);
+      }
+
+      .diff-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .replan-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+      }
+
+      .replan-actions .btn {
+        width: 100%;
+      }
+
+      .toast {
+        bottom: 76px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div class="prototype-bar" role="note">
+    <span class="prototype-dot" aria-hidden="true"></span>
+    交互原型 · 全部为合成演示数据 · 不调用 AgentScope、地图或小红书服务
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" type="button" data-view-target="intake" aria-label="返回 TripPlan 需求入口">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">TripPlan</span>
+      </button>
+
+      <nav class="topnav" aria-label="原型模块">
+        <button class="nav-tab" type="button" data-view-target="intake" aria-current="page">新建行程</button>
+        <button class="nav-tab" type="button" data-view-target="planning">规划进度</button>
+        <button class="nav-tab" type="button" data-view-target="workspace">行程工作台</button>
+        <button class="nav-tab" type="button" data-view-target="replan">版本对比</button>
+        <button class="nav-tab" type="button" data-view-target="gallery">设计效果图</button>
+      </nav>
+
+      <div class="topbar-meta" aria-label="原型状态">
+        <span class="live-dot" aria-hidden="true"></span>
+        本地演示
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="view" id="view-intake" data-view="intake" aria-labelledby="intake-title">
+      <div class="page-shell">
+        <div class="intake-grid">
+          <div class="intake-copy">
+            <p class="eyebrow">AI TRIP PLANNER · CHENGDU</p>
+            <h1 id="intake-title">把想去的地方，<br>变成<em>走得通</em>的行程</h1>
+            <p class="intake-lede">先说说你想怎么旅行。TripPlan 会整理偏好、核对冲突，并把需要你决定的部分留给你。</p>
+
+            <form class="intake-form" id="trip-form">
+              <label class="field-label" for="trip-request">这次想去哪里，怎么玩？</label>
+              <textarea id="trip-request" name="trip-request">想带爸妈去成都玩 4 天，看看熊猫、吃点不太辣的川菜，节奏别太赶。预算两个人 6000 元左右，希望少走路。</textarea>
+
+              <div class="quick-fields" aria-label="已识别的旅行信息">
+                <div class="quick-field">
+                  <span class="quick-field-label">目的地</span>
+                  <span class="quick-field-value">成都</span>
+                </div>
+                <div class="quick-field">
+                  <span class="quick-field-label">日期</span>
+                  <span class="quick-field-value">9 月 18–21 日</span>
+                </div>
+                <div class="quick-field">
+                  <span class="quick-field-label">同行人</span>
+                  <span class="quick-field-value">2 位成人 · 长辈</span>
+                </div>
+                <div class="quick-field">
+                  <span class="quick-field-label">预算</span>
+                  <span class="quick-field-value">CNY 4,800–6,000</span>
+                </div>
+              </div>
+
+              <div class="preference-row" aria-label="旅行偏好，可多选">
+                <button class="preference-chip" type="button" aria-pressed="true">少走路</button>
+                <button class="preference-chip" type="button" aria-pressed="true">不赶行程</button>
+                <button class="preference-chip" type="button" aria-pressed="true">川菜微辣</button>
+                <button class="preference-chip" type="button" aria-pressed="false">多拍照</button>
+              </div>
+
+              <div class="form-footer">
+                <div class="trust-note">
+                  <span class="trust-icon" aria-hidden="true">✓</span>
+                  <span>只演示产品流程。地点、时间、价格与来源均不代表真实可用信息。</span>
+                </div>
+                <button class="btn btn-primary" type="submit">开始规划 <span aria-hidden="true">→</span></button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="inspiration" aria-labelledby="inspiration-title">
+            <div class="inspiration-head">
+              <div>
+                <p class="eyebrow">灵感预览</p>
+                <h2 id="inspiration-title">成都，慢慢逛</h2>
+              </div>
+              <span class="pill">4 天 3 晚</span>
+            </div>
+            <div class="inspiration-grid" aria-label="合成旅行灵感插画">
+              <article class="inspiration-card large">
+                <div class="art art-panda" aria-hidden="true"></div>
+                <div class="art-label"><strong>大熊猫繁育研究基地</strong><span>上午 · 建议预留半天</span></div>
+              </article>
+              <article class="inspiration-card">
+                <div class="art art-tea" aria-hidden="true"></div>
+                <div class="art-label"><strong>人民公园鹤鸣茶社</strong><span>下午 · 喝茶歇脚</span></div>
+              </article>
+              <article class="inspiration-card">
+                <div class="art art-night" aria-hidden="true"></div>
+                <div class="art-label"><strong>锦里夜色</strong><span>可替换 · 避开拥挤</span></div>
+              </article>
+              <article class="inspiration-card wide">
+                <div class="art art-mountain" aria-hidden="true"></div>
+                <div class="art-label"><strong>青城山脚的慢节奏</strong><span>备选方案 · 交通耗时待核实</span></div>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-planning" data-view="planning" aria-labelledby="planning-title" hidden>
+      <div class="page-shell">
+        <header class="section-heading">
+          <div>
+            <p class="eyebrow">AGENT PLANNING · PAUSED FOR YOU</p>
+            <h1 id="planning-title" tabindex="-1">正在规划成都 4 日行程</h1>
+            <p>已完成需求整理和候选检索；一个硬偏好冲突需要你决定。</p>
+          </div>
+          <span class="status-chip warning">等待你的确认</span>
+        </header>
+
+        <div class="planning-layout">
+          <section class="panel progress-panel" aria-labelledby="progress-title">
+            <div class="run-summary">
+              <div>
+                <h2 id="progress-title">规划进度</h2>
+                <p class="microcopy">当前停在“约束校验”，确认后继续生成可编辑行程。</p>
+              </div>
+              <div class="run-meter" aria-label="规划完成 68%">
+                <div class="run-meter-meta"><span>整体进度</span><strong>68%</strong></div>
+                <div class="meter-track"><div class="meter-fill"></div></div>
+              </div>
+            </div>
+
+            <ol class="stepper">
+              <li class="step done">
+                <span class="step-index" aria-hidden="true">✓</span>
+                <div><div class="step-title">理解旅行需求</div><div class="step-detail">识别 4 个硬约束、3 个软偏好和 1 个待核实项</div></div>
+                <span class="step-time">0.8 秒</span>
+              </li>
+              <li class="step done">
+                <span class="step-index" aria-hidden="true">✓</span>
+                <div><div class="step-title">整理候选地点</div><div class="step-detail">生成 12 个候选点；按长辈友好和区域聚类初筛</div></div>
+                <span class="step-time">2.1 秒</span>
+              </li>
+              <li class="step done">
+                <span class="step-index" aria-hidden="true">✓</span>
+                <div><div class="step-title">组合交通与分日路线</div><div class="step-detail">形成 3 组日程草案；距离与耗时仍为演示值</div></div>
+                <span class="step-time">1.4 秒</span>
+              </li>
+              <li class="step active" aria-current="step">
+                <span class="step-index" aria-hidden="true">4</span>
+                <div><div class="step-title">校验约束与冲突</div><div class="step-detail">检测到“熊猫基地早到”与“少赶路”之间的取舍</div></div>
+                <span class="step-time">等待中</span>
+              </li>
+              <li class="step">
+                <span class="step-index" aria-hidden="true">5</span>
+                <div><div class="step-title">生成完整行程</div><div class="step-detail">确认后仅重算受影响的 Day 2</div></div>
+                <span class="step-time">待开始</span>
+              </li>
+              <li class="step">
+                <span class="step-index" aria-hidden="true">6</span>
+                <div><div class="step-title">汇总预算与证据</div><div class="step-detail">区分演示数据、推断与待核实信息</div></div>
+                <span class="step-time">待开始</span>
+              </li>
+            </ol>
+
+            <div class="activity-row">
+              <div>
+                <strong>本轮使用的能力</strong>
+                <div class="microcopy">需求结构化、地点研究、路线组合、约束校验</div>
+              </div>
+              <div class="activity-stack" aria-label="使用了四项规划能力">
+                <span class="activity-icon">需求</span><span class="activity-icon">地点</span><span class="activity-icon">路线</span><span class="activity-icon">校验</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel decision-panel" aria-labelledby="decision-title">
+            <div class="decision-icon" aria-hidden="true">!</div>
+            <p class="eyebrow">HUMAN IN THE LOOP</p>
+            <h2 id="decision-title">需要你的决定</h2>
+            <p class="muted">熊猫基地建议早到，但 07:10 出发会让长辈行程偏赶。你更看重哪一边？</p>
+
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend class="field-label">选择 Day 2 的处理方式</legend>
+              <div class="decision-options">
+                <label class="decision-option">
+                  <input type="radio" name="decision" value="early">
+                  <span><strong>尽量早到</strong><small>07:10 出发 · 看熊猫更从容 · 早起压力较高</small></span>
+                </label>
+                <label class="decision-option">
+                  <input type="radio" name="decision" value="balanced" checked>
+                  <span><strong>平衡方案（推荐）</strong><small>08:00 出发 · 减少步行区 · 保留午休缓冲</small></span>
+                </label>
+                <label class="decision-option">
+                  <input type="radio" name="decision" value="relaxed">
+                  <span><strong>更轻松</strong><small>08:40 出发 · 压缩核心场馆 · 增加早餐与休息时间</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="impact-note">影响范围：只调整 Day 2 的出发时间、熊猫基地游览区和午餐顺序；其余日期保持不变。</div>
+            <div class="button-row">
+              <button class="btn btn-primary" id="confirm-decision" type="button">确认并继续</button>
+              <button class="btn btn-ghost" type="button" data-view-target="intake">返回修改需求</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-workspace" data-view="workspace" aria-labelledby="workspace-title" hidden>
+      <div class="workspace-shell">
+        <header class="workspace-head">
+          <div class="workspace-title-wrap">
+            <p class="eyebrow">READY · EDITABLE ITINERARY</p>
+            <div class="workspace-title-line">
+              <h1 id="workspace-title" tabindex="-1">成都 4 日慢旅行</h1>
+              <span class="status-chip success">可执行草案</span>
+              <span class="pill" id="version-badge">v3</span>
+            </div>
+            <div class="workspace-meta">
+              <span>9 月 18–21 日</span><span>2 位成人 · 含长辈</span><span>CNY 4,800–6,000</span><span>所有事实待正式接入后核实</span>
+            </div>
+          </div>
+          <div class="button-row">
+            <button class="btn btn-secondary" id="evidence-toggle" type="button" aria-expanded="false" aria-controls="evidence-panel">查看证据</button>
+            <button class="btn btn-primary" type="button" data-view-target="gallery">查看完整效果图</button>
+          </div>
+        </header>
+
+        <div class="version-update" id="version-update" role="status">
+          <span><strong>已接受 v4</strong> · Day 2 已替换为更少步行的方案，其余日期未改动。</span>
+          <button class="text-button" type="button" id="dismiss-version">知道了</button>
+        </div>
+
+        <div class="workspace-grid">
+          <nav class="panel day-rail" aria-label="选择行程日期" role="tablist">
+            <button class="day-tab" type="button" role="tab" aria-selected="false" data-day="1"><span>9 月 18 日</span><strong>Day 1 · 老城</strong></button>
+            <button class="day-tab" type="button" role="tab" aria-selected="true" data-day="2"><span>9 月 19 日</span><strong>Day 2 · 熊猫</strong></button>
+            <button class="day-tab" type="button" role="tab" aria-selected="false" data-day="3"><span>9 月 20 日</span><strong>Day 3 · 公园</strong></button>
+            <button class="day-tab" type="button" role="tab" aria-selected="false" data-day="4"><span>9 月 21 日</span><strong>Day 4 · 慢逛</strong></button>
+          </nav>
+
+          <section class="panel timeline-panel" aria-labelledby="day-title">
+            <div class="timeline-header">
+              <div>
+                <h2 id="day-title">Day 2 · 熊猫与川味</h2>
+                <p class="microcopy" id="day-summary">3 个地点 · 预计步行 4.1 km · 预留 90 分钟缓冲</p>
+              </div>
+              <span class="status-chip success">硬约束通过</span>
+            </div>
+            <div class="timeline-list" id="timeline-list" aria-live="polite"></div>
+          </section>
+
+          <aside class="side-stack" aria-label="路线、预算与证据">
+            <section class="panel map-card" id="route-map" aria-labelledby="map-title">
+              <div class="map-toolbar">
+                <h2 id="map-title">Day 2 路线</h2>
+                <span class="source-chip">示意地图</span>
+              </div>
+              <div class="map-surface" id="map-surface" role="img" aria-label="成都 Day 2 合成路线示意图，依次连接熊猫基地、午餐与休息和宽窄巷子">
+                <svg viewBox="0 0 520 360" aria-hidden="true" focusable="false">
+                  <path d="M42 95 C118 28, 168 74, 223 138 S335 202, 454 127" fill="none" stroke="#d2cdc4" stroke-width="14" stroke-linecap="round" opacity=".58"/>
+                  <path d="M68 274 C150 214, 215 257, 300 287 S414 300, 490 254" fill="none" stroke="#d9d5cd" stroke-width="10" stroke-linecap="round" opacity=".65"/>
+                  <path d="M78 74 C152 106, 162 236, 276 245 S384 203, 432 150" fill="none" stroke="#ff2442" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 0"/>
+                  <circle cx="78" cy="74" r="14" fill="#fff" stroke="#ff2442" stroke-width="5"/>
+                  <text x="78" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="#ff2442">1</text>
+                  <circle cx="276" cy="245" r="14" fill="#fff" stroke="#ff2442" stroke-width="5"/>
+                  <text x="276" y="250" text-anchor="middle" font-size="12" font-weight="800" fill="#ff2442">2</text>
+                  <circle cx="432" cy="150" r="14" fill="#fff" stroke="#ff2442" stroke-width="5"/>
+                  <text x="432" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#ff2442">3</text>
+                  <path d="M158 10 L176 346 M348 2 L325 358" stroke="#c9d8c0" stroke-width="26" opacity=".45"/>
+                  <path d="M0 188 C110 158, 172 192, 248 173 S386 126, 520 174" fill="none" stroke="#b7d8e6" stroke-width="18" opacity=".75"/>
+                </svg>
+                <span class="map-label one" id="map-stop-1">1 熊猫基地</span>
+                <span class="map-label two" id="map-stop-3">3 宽窄巷子</span>
+                <span class="map-label three" id="map-stop-2">2 午餐与休息</span>
+                <span class="map-legend">路线仅为产品示意 · 非导航</span>
+              </div>
+            </section>
+
+            <section class="panel summary-card" aria-labelledby="budget-title">
+              <h2 id="budget-title">当日预算</h2>
+              <div class="budget-row"><span>交通</span><strong id="budget-transport">CNY 90–140</strong></div>
+              <div class="budget-row"><span>门票</span><strong id="budget-ticket">待核实</strong></div>
+              <div class="budget-row"><span>餐饮</span><strong id="budget-food">CNY 180–260</strong></div>
+              <div class="budget-row total"><span id="budget-total-label">Day 2 合计</span><strong id="budget-total">CNY 270–400+</strong></div>
+              <p class="microcopy" style="margin:9px 0 0">不显示伪造的精确价格；缺失值统一标记“待核实”。</p>
+            </section>
+
+            <section class="panel evidence-panel" id="evidence-panel" aria-labelledby="evidence-title" hidden>
+              <div class="evidence-head">
+                <h2 id="evidence-title">证据与不确定性</h2>
+                <button class="icon-button" id="evidence-close" type="button" aria-label="关闭证据面板">×</button>
+              </div>
+              <ul class="evidence-list">
+                <li><strong>地点类型 · 合成样例</strong><span>用于原型信息结构，不代表已从平台获取。</span></li>
+                <li><strong>营业与票务 · 待核实</strong><span>正式版应记录来源、获取时间与可信度。</span></li>
+                <li><strong>路线耗时 · 演示估算</strong><span>未调用地图服务，不可作为导航依据。</span></li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+
+        <div class="mobile-action" aria-label="移动端当前操作">
+          <button class="btn btn-secondary" id="mobile-map" type="button">打开地图</button>
+          <button class="btn btn-primary" type="button" data-view-target="replan">调整 Day 2</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-replan" data-view="replan" aria-labelledby="replan-title" hidden>
+      <div class="page-shell">
+        <header class="section-heading">
+          <div>
+            <p class="eyebrow">LOCAL REPLANNING · DAY 2 ONLY</p>
+            <h1 id="replan-title" tabindex="-1">局部重规划</h1>
+            <p>只比较受影响的 Day 2；Day 1、3、4 的地点、预算和顺序保持不变。</p>
+          </div>
+          <span class="status-chip success">重算完成</span>
+        </header>
+
+        <div class="replan-context">
+          <div><strong>触发原因：减少长辈步行与排队压力</strong><span>用户在“宽窄巷子”选择了“换一个地点”，系统只重算相邻时段与路线。</span></div>
+          <span class="pill">影响范围 1 / 4 天</span>
+        </div>
+
+        <div class="compare-grid">
+          <article class="panel version-card" aria-labelledby="old-version-title">
+            <div class="version-head"><h2 id="old-version-title">当前版本 v3</h2><span class="pill">保留</span></div>
+            <div class="version-body">
+              <div class="version-place">
+                <div class="place-art" style="--art-a:#d98574;--art-b:#774f57"><span class="place-art-label">宽窄巷子</span></div>
+                <div><h3>宽窄巷子</h3><p>热门街区，内容丰富，但下午人流和步行距离可能偏高。</p><span class="status-chip warning">舒适度偏低</span></div>
+              </div>
+              <div class="mini-route"><span class="mini-stop">熊猫基地</span><span class="mini-line"></span><span class="mini-stop">午餐</span><span class="mini-line"></span><span class="mini-stop">宽窄巷子</span></div>
+              <div class="metric-list">
+                <div class="metric"><span>预计步行</span><strong>4.1 km</strong></div>
+                <div class="metric"><span>换乘</span><strong>2 次</strong></div>
+                <div class="metric"><span>缓冲</span><strong>90 分钟</strong></div>
+                <div class="metric"><span>新增预算</span><strong>CNY 0</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel version-card recommended" aria-labelledby="new-version-title">
+            <div class="version-head"><h2 id="new-version-title">建议版本 v4</h2><span class="status-chip success">推荐</span></div>
+            <div class="version-body">
+              <div class="version-place">
+                <div class="place-art" style="--art-a:#8db399;--art-b:#d8b27d"><span class="place-art-label">文殊院片区</span></div>
+                <div><h3>文殊院片区慢逛</h3><p>减少折返，安排茶馆休息；真实开放信息与无障碍条件仍待核实。</p><span class="status-chip success">长辈更友好</span></div>
+              </div>
+              <div class="mini-route"><span class="mini-stop">熊猫基地</span><span class="mini-line"></span><span class="mini-stop">午餐</span><span class="mini-line"></span><span class="mini-stop">文殊院</span></div>
+              <div class="metric-list">
+                <div class="metric"><span>预计步行</span><strong class="better">2.7 km ↓</strong></div>
+                <div class="metric"><span>换乘</span><strong class="better">1 次 ↓</strong></div>
+                <div class="metric"><span>缓冲</span><strong class="better">120 分钟 ↑</strong></div>
+                <div class="metric"><span>新增预算</span><strong>CNY 20–40</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section class="panel diff-panel" aria-labelledby="diff-title">
+          <h2 id="diff-title">这次改变了什么</h2>
+          <div class="diff-grid">
+            <div class="diff-item"><strong>地点</strong><span>宽窄巷子 → 文殊院片区</span></div>
+            <div class="diff-item"><strong>路线</strong><span>减少一次换乘和约 1.4 km 步行</span></div>
+            <div class="diff-item"><strong>时间</strong><span>下午增加 30 分钟休息缓冲</span></div>
+            <div class="diff-item"><strong>预算</strong><span>交通演示区间增加 CNY 20–40</span></div>
+            <div class="diff-item"><strong>未知项</strong><span>开放时间、票务与无障碍条件待核实</span></div>
+            <div class="diff-item"><strong>未改变</strong><span>Day 1、3、4 与酒店假设保持原样</span></div>
+          </div>
+        </section>
+
+        <div class="replan-actions">
+          <button class="btn btn-secondary" id="keep-version" type="button">保留当前版本</button>
+          <button class="btn btn-primary" id="accept-version" type="button">接受新版本 v4</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-gallery" data-view="gallery" aria-labelledby="gallery-title" hidden>
+      <div class="page-shell">
+        <div class="gallery-intro">
+          <p class="eyebrow">DESIGN REFERENCES · AI-GENERATED CONCEPTS</p>
+          <h1 id="gallery-title" tabindex="-1">按模块查看完整前端效果</h1>
+          <p class="muted">以下 6 张图是本项目已有的概念设计基线，用来锁定任务、信息层级和视觉方向；上面的 HTML 页面才是本轮可操作原型。</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="panel gallery-card"><img src="../assets/00-product-overview.png" alt="TripPlan 完整产品总览概念图"><figcaption class="gallery-caption"><strong>00 · 完整产品总览</strong><span>入口、Agent 规划、HITL、工作台与移动端的整体关系。</span></figcaption></figure>
+          <figure class="panel gallery-card"><img src="../assets/01-trip-intake.png" alt="TripPlan 旅行需求入口与澄清概念图" loading="lazy"><figcaption class="gallery-caption"><strong>01 · 旅行需求入口与澄清</strong><span>自然语言入口、最少字段、偏好摘要和数据用途。</span></figcaption></figure>
+          <figure class="panel gallery-card"><img src="../assets/02-planning-hitl.png" alt="TripPlan Agent 规划进度与人工决策概念图" loading="lazy"><figcaption class="gallery-caption"><strong>02 · Agent 规划进度与 HITL</strong><span>阶段、任务摘要、冲突、影响范围与人工确认。</span></figcaption></figure>
+          <figure class="panel gallery-card"><img src="../assets/03-itinerary-workspace.png" alt="TripPlan 分日行程、地图与证据工作台概念图" loading="lazy"><figcaption class="gallery-caption"><strong>03 · 行程工作台</strong><span>日期、时间线、地图、预算、证据和替换动作。</span></figcaption></figure>
+          <figure class="panel gallery-card"><img src="../assets/04-replan-compare.png" alt="TripPlan 局部重规划与版本对比概念图" loading="lazy"><figcaption class="gallery-caption"><strong>04 · 局部重规划与版本对比</strong><span>旧/新版本、变更原因、影响范围和接受操作。</span></figcaption></figure>
+          <figure class="panel gallery-card"><img src="../assets/05-mobile-responsive.png" alt="TripPlan 移动端响应式体验概念图" loading="lazy"><figcaption class="gallery-caption"><strong>05 · 移动端响应式</strong><span>入口、规划、当天时间线、地图与证据的手机形态。</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="prototype-footer">
+    TripPlan HTML 交互原型 · 仅用于产品与视觉评审 · 合成数据不构成真实旅行建议
+  </footer>
+
+  <noscript><p style="padding:16px;text-align:center">此原型需要 JavaScript 才能切换视图和演示状态。</p></noscript>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const state = {
+        currentView: "intake",
+        decision: "balanced",
+        day: 2,
+        evidenceOpen: false,
+        version: 3
+      };
+
+      const days = {
+        1: {
+          title: "Day 1 · 老城初见",
+          summary: "3 个地点 · 预计步行 3.2 km · 预留 80 分钟缓冲",
+          stops: ["酒店", "杜甫草堂", "玉林路"],
+          budget: ["CNY 70–120", "待核实", "CNY 180–260", "CNY 250–380+"],
+          events: [
+            { time: "10:30", title: "抵达与酒店寄存", description: "先安顿行李，确认长辈休息状态后再开始行程。", meta: ["停留 60 分钟", "入住信息待核实"], colors: ["#8ea6bb", "#d7b59b"], route: "步行与短途交通 · 演示 25 分钟" },
+            { time: "13:30", title: "杜甫草堂片区", description: "以园林慢逛为主，设置中途休息点。", meta: ["低强度", "开放时间待核实"], colors: ["#719170", "#c8b58d"], route: "短途用车 · 演示 18 分钟" },
+            { time: "17:00", title: "玉林路晚餐", description: "选择可做微辣的川菜，避免首日晚间安排过满。", meta: ["餐饮 CNY 180–260", "口味需现场确认"], colors: ["#d98168", "#71464a"], route: null }
+          ]
+        },
+        2: {
+          title: "Day 2 · 熊猫与川味",
+          summary: "3 个地点 · 预计步行 4.1 km · 预留 90 分钟缓冲",
+          stops: ["熊猫基地", "午餐与休息", "宽窄巷子"],
+          budget: ["CNY 90–140", "待核实", "CNY 180–260", "CNY 270–400+"],
+          events: [
+            { time: "08:00", title: "大熊猫繁育研究基地", description: "按平衡方案出发，缩小游览区，优先核心场馆。", meta: ["停留 3 小时", "票务待核实"], colors: ["#89aa7e", "#d8c8a6"], route: "预约用车 · 演示 35 分钟" },
+            { time: "12:10", title: "附近午餐与休息", description: "安排微辣川菜和完整午休，减少连续步行。", meta: ["休息 90 分钟", "餐饮 CNY 180–260"], colors: ["#d49668", "#8e4e43"], route: "短途交通 · 演示 28 分钟" },
+            { time: "15:10", title: "宽窄巷子", description: "只走核心一段；若现场拥挤，可替换为更安静的片区。", meta: ["停留 2 小时", "拥挤度待核实"], colors: ["#c77869", "#6c5264"], route: null }
+          ]
+        },
+        3: {
+          title: "Day 3 · 公园与茶馆",
+          summary: "3 个地点 · 预计步行 2.8 km · 预留 120 分钟缓冲",
+          stops: ["人民公园", "鹤鸣茶社", "四川博物院"],
+          budget: ["CNY 60–100", "待核实", "CNY 160–240", "CNY 220–340+"],
+          events: [
+            { time: "09:30", title: "人民公园", description: "晚一些出门，从园内平坦区域开始慢逛。", meta: ["低强度", "停留 90 分钟"], colors: ["#7da08a", "#bdcf9f"], route: "园内步行 · 演示 12 分钟" },
+            { time: "11:20", title: "鹤鸣茶社休息", description: "长时间坐休，体验成都茶馆节奏。", meta: ["茶位价格待核实", "停留 2 小时"], colors: ["#c69c68", "#6e5d48"], route: "短途用车 · 演示 20 分钟" },
+            { time: "15:00", title: "四川博物院片区", description: "作为室内备选，遇雨可延长参观。", meta: ["预约待核实", "雨天友好"], colors: ["#9a8b77", "#c7b69d"], route: null }
+          ]
+        },
+        4: {
+          title: "Day 4 · 慢逛与返程",
+          summary: "2 个地点 · 预计步行 2.1 km · 预留 150 分钟返程缓冲",
+          stops: ["文殊院", "取行李返程"],
+          budget: ["CNY 50–90", "待核实", "CNY 120–180", "CNY 170–270+"],
+          events: [
+            { time: "09:30", title: "文殊院片区", description: "选择安静路线，安排早餐和最后一次慢逛。", meta: ["开放信息待核实", "停留 2 小时"], colors: ["#879f91", "#d2ae79"], route: "返回酒店 · 演示 22 分钟" },
+            { time: "13:30", title: "取行李并返程", description: "根据正式车次反推离店时间，当前只保留充足缓冲。", meta: ["车次未提供", "时间待确认"], colors: ["#7b8ba4", "#bfc5ce"], route: null }
+          ]
+        }
+      };
+
+      const decisionVariants = {
+        early: {
+          time: "07:10",
+          description: "按尽量早到方案出发，保留更多核心场馆，但早起压力更高。"
+        },
+        balanced: {
+          time: "08:00",
+          description: "按平衡方案出发，缩小游览区，优先核心场馆。"
+        },
+        relaxed: {
+          time: "08:40",
+          description: "按更轻松方案出发，压缩核心场馆，增加早餐与休息时间。"
+        }
+      };
+
+      const day2Version4 = {
+        title: "Day 2 · 熊猫与文殊院",
+        summary: "3 个地点 · 预计步行 2.7 km · 预留 120 分钟缓冲",
+        stops: ["熊猫基地", "午餐与休息", "文殊院片区"],
+        budget: ["CNY 110–180", "待核实", "CNY 180–260", "CNY 290–440+"],
+        events: [
+          { time: "08:00", title: "大熊猫繁育研究基地", description: "保留平衡方案与核心场馆，午前结束主要步行。", meta: ["停留 3 小时", "票务待核实"], colors: ["#89aa7e", "#d8c8a6"], route: "预约用车 · 演示 35 分钟" },
+          { time: "12:10", title: "附近午餐与休息", description: "安排微辣川菜和完整午休，为下午慢逛留出体力。", meta: ["休息 90 分钟", "餐饮 CNY 180–260"], colors: ["#d49668", "#8e4e43"], route: "一次换乘 · 演示 24 分钟" },
+          { time: "15:00", title: "文殊院片区慢逛", description: "替换宽窄巷子，减少折返并安排茶馆休息；开放信息待核实。", meta: ["停留 2.5 小时", "步行更少"], colors: ["#8db399", "#d8b27d"], route: null }
+        ]
+      };
+
+      const viewPanels = Array.from(document.querySelectorAll("[data-view]"));
+      const navButtons = Array.from(document.querySelectorAll(".nav-tab"));
+      const toast = document.getElementById("toast");
+      let toastTimer;
+
+      function announce(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("visible");
+        toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+      }
+
+      function showView(name, options = {}) {
+        const target = document.querySelector(`[data-view="${name}"]`);
+        if (!target) return;
+
+        state.currentView = name;
+        viewPanels.forEach((panel) => {
+          panel.hidden = panel !== target;
+        });
+        navButtons.forEach((button) => {
+          if (button.dataset.viewTarget === name) {
+            button.setAttribute("aria-current", "page");
+          } else {
+            button.removeAttribute("aria-current");
+          }
+        });
+        window.history.replaceState(null, "", `#${name}`);
+        window.scrollTo({ top: 0, behavior: options.instant ? "auto" : "smooth" });
+
+        if (options.focus !== false) {
+          const heading = target.querySelector("h1[tabindex='-1']");
+          if (heading) window.setTimeout(() => heading.focus({ preventScroll: true }), 40);
+        }
+      }
+
+      function renderTimeline() {
+        let day = state.day === 2 && state.version === 4 ? day2Version4 : days[state.day];
+        if (state.day === 2 && state.version === 3) {
+          const variant = decisionVariants[state.decision];
+          day = {
+            ...day,
+            events: day.events.map((event, index) => index === 0 ? { ...event, ...variant } : event)
+          };
+        }
+        const list = document.getElementById("timeline-list");
+        document.getElementById("day-title").textContent = day.title;
+        document.getElementById("day-summary").textContent = day.summary;
+        document.getElementById("map-title").textContent = `Day ${state.day} 路线`;
+        document.getElementById("map-surface").setAttribute("aria-label", `成都 Day ${state.day} 合成路线示意图，依次连接${day.stops.join("、")}`);
+
+        ["map-stop-1", "map-stop-2", "map-stop-3"].forEach((id, index) => {
+          const label = document.getElementById(id);
+          label.hidden = !day.stops[index];
+          if (day.stops[index]) label.textContent = `${index + 1} ${day.stops[index]}`;
+        });
+        document.getElementById("budget-transport").textContent = day.budget[0];
+        document.getElementById("budget-ticket").textContent = day.budget[1];
+        document.getElementById("budget-food").textContent = day.budget[2];
+        document.getElementById("budget-total-label").textContent = `Day ${state.day} 合计`;
+        document.getElementById("budget-total").textContent = day.budget[3];
+
+        list.innerHTML = day.events.map((event, index) => {
+          const replaceButton = state.day === 2 && state.version === 3 && index === day.events.length - 1
+            ? '<button class="text-button" type="button" data-action="replace">换一个地点</button>'
+            : '';
+          const route = event.route
+            ? `<div class="route-note"><span aria-hidden="true">↳</span>${event.route}</div>`
+            : '';
+          const meta = event.meta.map((item) => `<span class="pill">${item}</span>`).join("");
+          return `
+            <article>
+              <div class="timeline-event">
+                <time class="event-time">${event.time}</time>
+                <span class="event-node" aria-hidden="true"></span>
+                <div class="event-card">
+                  <div class="place-art" style="--art-a:${event.colors[0]};--art-b:${event.colors[1]}">
+                    <span class="place-art-label">合成场景 · ${event.title}</span>
+                  </div>
+                  <div class="event-content">
+                    <div class="event-title-row"><h3>${event.title}</h3>${replaceButton}</div>
+                    <p class="event-description">${event.description}</p>
+                    <div class="event-meta">${meta}</div>
+                  </div>
+                </div>
+              </div>
+              ${route}
+            </article>`;
+        }).join("");
+
+        document.querySelectorAll(".day-tab").forEach((button) => {
+          button.setAttribute("aria-selected", String(Number(button.dataset.day) === state.day));
+        });
+      }
+
+      function setEvidence(open) {
+        state.evidenceOpen = open;
+        const panel = document.getElementById("evidence-panel");
+        const toggle = document.getElementById("evidence-toggle");
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "收起证据" : "查看证据";
+        if (open) {
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          window.setTimeout(() => document.getElementById("evidence-close").focus(), 220);
+        } else {
+          toggle.focus();
+        }
+      }
+
+      document.addEventListener("click", (event) => {
+        const viewTarget = event.target.closest("[data-view-target]");
+        if (viewTarget) {
+          showView(viewTarget.dataset.viewTarget);
+          return;
+        }
+
+        const preference = event.target.closest(".preference-chip");
+        if (preference) {
+          const pressed = preference.getAttribute("aria-pressed") === "true";
+          preference.setAttribute("aria-pressed", String(!pressed));
+          announce(`${preference.textContent.trim()}已${pressed ? "取消" : "选择"}`);
+          return;
+        }
+
+        const dayButton = event.target.closest(".day-tab");
+        if (dayButton) {
+          state.day = Number(dayButton.dataset.day);
+          renderTimeline();
+          document.getElementById("day-title").focus?.();
+          announce(`已切换到 Day ${state.day}`);
+          return;
+        }
+
+        if (event.target.closest("[data-action='replace']")) {
+          showView("replan");
+        }
+      });
+
+      document.getElementById("trip-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        showView("planning");
+        announce("需求已结构化，规划暂停在人工确认步骤");
+      });
+
+      document.querySelectorAll("input[name='decision']").forEach((input) => {
+        input.addEventListener("change", () => {
+          state.decision = input.value;
+          announce("已更新 Day 2 的处理方式");
+        });
+      });
+
+      document.getElementById("confirm-decision").addEventListener("click", () => {
+        state.day = 2;
+        renderTimeline();
+        showView("workspace");
+        announce("已生成可编辑行程，当前为版本 v3");
+      });
+
+      document.getElementById("evidence-toggle").addEventListener("click", () => setEvidence(!state.evidenceOpen));
+      document.getElementById("evidence-close").addEventListener("click", () => setEvidence(false));
+
+      document.getElementById("mobile-map").addEventListener("click", () => {
+        document.getElementById("route-map").scrollIntoView({ behavior: "smooth", block: "start" });
+        announce("已定位到 Day 路线示意图");
+      });
+
+      document.getElementById("keep-version").addEventListener("click", () => {
+        showView("workspace");
+        announce(`已保留当前版本 v${state.version}`);
+      });
+
+      document.getElementById("accept-version").addEventListener("click", () => {
+        state.version = 4;
+        state.day = 2;
+        document.getElementById("version-badge").textContent = "v4";
+        document.getElementById("version-update").classList.add("visible");
+        showView("workspace");
+        renderTimeline();
+        announce("已接受版本 v4；只更新了 Day 2");
+      });
+
+      document.getElementById("dismiss-version").addEventListener("click", () => {
+        document.getElementById("version-update").classList.remove("visible");
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && state.evidenceOpen) setEvidence(false);
+      });
+
+      renderTimeline();
+      const initialView = window.location.hash.slice(1);
+      if (["intake", "planning", "workspace", "replan", "gallery"].includes(initialView)) {
+        showView(initialView, { focus: false, instant: true });
+      }
+    })();
+  </script>
+</body>
+</html>
